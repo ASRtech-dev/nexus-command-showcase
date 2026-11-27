@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Command — AI Process Intelligence Showcase | Alejandro Sanchez Ramirez</title>
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: rgba(17, 24, 39, 0.85);
+      --border: rgba(99, 102, 241, 0.28);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --cyan: #06b6d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b, var(--bg-primary) 55%);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid var(--border);
+      color: #a5b4fc;
+    }
+    .badge--green {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      margin: 0.5rem 0;
+    }
+    h2 {
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      margin-top: 2.25rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 0 0 0.4rem 0;
+      color: #e0e7ff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .kpi {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+    .kpi__val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .kpi__lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #c7d2fe;
+    }
+    pre {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: #a5f3fc;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    a { color: #818cf8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Architecture Case Study · v4.0</span>
+        <span class="badge badge--green">Zero Cloud PII Exposure</span>
+        <h1>🧠 Nexus Command</h1>
+        <p style="margin:0;color:var(--text-muted);">
+          AI Process Intelligence, Consulting CRM &amp; Automation Governance Platform · Designed by <strong>Alejandro Sanchez Ramirez</strong>
+        </p>
+      </div>
+      <nav aria-label="Showcase links">
+        <a href="./README.md">📄 Case Study README</a> ·
+        <a href="./samples/openapi-contract.json">🔌 OpenAPI 3.1 Contract</a> ·
+        <a href="./samples/test_ast_pii_firewall_guard.py">🛡️ AST Security Test</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="kpi__val">17</div>
+          <div class="kpi__lbl">Lean Six Sigma Engines</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__val">4-Layer</div>
+          <div class="kpi__lbl">Local PII Firewall</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__val">3Y NPV</div>
+          <div class="kpi__lbl">6-Tier ROI Calculator</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__val">SHA-256</div>
+          <div class="kpi__lbl">SOP 04 Sealed PDFs</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__val">65/65</div>
+          <div class="kpi__lbl">Automated Tests Passing</div>
+        </div>
+      </div>
+
+      <h2>1. Neuro-Symbolic Architecture</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>🛡️ 4-Layer Local PII Firewall</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">
+            Scrubs Spanish DNI/NIE/CIF, IBAN (MOD-97), phones, emails, and multilingual NER (<code>spaCy</code> ES/EN/DE) locally before any prompt reaches Gemini 2.5 Flash, storing reversible maps in an AES-128-CBC Fernet Vault.
+          </p>
+        </article>
+        <article class="card">
+          <h3>📐 Deterministic Python Math</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">
+            Zero LLM hallucinations on financials: <code>NetworkX</code> DAG critical path, VSM Process Cycle Efficiency, Rolled Throughput Yield, PFMEA 5×5 risks, TOC bottleneck scoring, and 3-Year Discounted NPV.
+          </p>
+        </article>
+        <article class="card">
+          <h3>⚡ Local n8n &amp; 7 Circuit Breakers</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">
+            Compiles processes into allowlisted <code>n8n</code> workflows (<code>active: false</code> by default), BPMN 2.0 XML (with <code>BPMNDI</code> coordinates), and monitors 7 live operational circuit breakers via HMAC-signed telemetry.
+          </p>
+        </article>
+      </div>
+
+      <h2>2. Interactive Module Breakdown</h2>
+      <details>
+        <summary>🎯 SME Consulting Mode (5 Guided Steps)</summary>
+        <p>Streamlined consulting workflow: <strong>Command Center → 1. SME Clients &amp; Processes → 2. AI Process Studio → 3. Architecture Map (LR) → 4. Roadmaps &amp; Initiatives → 5. Sealed SHA-256 Executive Reports</strong>.</p>
+      </details>
+      <details>
+        <summary>🛠️ Full Governance Suite (12 Enterprise Modules)</summary>
+        <p>Expands into ADRs, 5×5 PFMEA Risk Intelligence, CTQ Health Metrics, Go/No-Go Release Gates, Audience Communication Templates, and the SOP 04 Append-Only PostgreSQL Audit Ledger.</p>
+      </details>
+      <details>
+        <summary>🛡️ CI AST Guard Sample (Enforcing Zero Direct Cloud LLM Imports)</summary>
+        <pre role="region" aria-label="AST Security Guard Python Test" tabindex="0"><code>def test_no_direct_genai_imports_outside_firewall() -> None:
+    """Fails CI if any module outside gemini_client.py imports google.genai."""
+    allowed_file = (APP_ROOT / "infrastructure" / "llm" / "gemini_client.py").resolve()
+    # Walks the Python AST across all backend modules to guarantee 100% PII Firewall routing.</code></pre>
+      </details>
+    </main>
+
+    <footer>
+      <span>Copyright © 2026 <strong>Alejandro Sanchez Ramirez</strong> · All Rights Reserved</span>
+      <span>WBS Coding School — AI Agents &amp; Automations</span>
+    </footer>
+  </div>
+</body>
+</html>
