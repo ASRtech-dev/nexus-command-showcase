@@ -9,7 +9,34 @@
 > [!IMPORTANT]
 > **Proprietary Source Code Notice:**  
 > To protect intellectual property, the full production source code (`FastAPI` deterministic engines, 4-layer `PII Firewall`, `React 19` studio, and `PostgreSQL + pgvector` migrations) is hosted in a **private repository**.  
-> This public repository provides the **System Architecture Case Study**, **OpenAPI 3.1 Contract** ([`samples/openapi-contract.json`](./samples/openapi-contract.json)), **CI AST Security Guard Sample** ([`samples/test_ast_pii_firewall_guard.py`](./samples/test_ast_pii_firewall_guard.py)), and an **Interactive GitHub Pages Preview** ([`index.html`](./index.html)).
+> This public repository provides the **System Architecture Case Study**, **Live Platform Screenshots**, **OpenAPI 3.1 Contract** ([`samples/openapi-contract.json`](./samples/openapi-contract.json)), **CI AST Security Guard Sample** ([`samples/test_ast_pii_firewall_guard.py`](./samples/test_ast_pii_firewall_guard.py)), and an **Interactive GitHub Pages Preview** ([`index.html`](./index.html)).
+
+> [!NOTE]
+> **🛡️ Synthetic Demo Data Disclaimer / Aviso de Datos Sintéticos:**  
+> **EN:** All company names (*FerreMax Distribución PyME*, *Consultoría Vértice PyME*, *TransNorte Logística PyME*), stakeholder contacts, tax IDs (DNI/CIF), IBANs, financial metrics, and business processes shown in the screenshots and documentation are **100% synthetic, fictitious seed data** created exclusively for technical demonstration purposes. **No real company, client, or confidential business process data is displayed.**  
+> **ES:** Todos los nombres de empresas, contactos, NIF/CIF, cuentas IBAN, métricas financieras y procesos de negocio que aparecen en las capturas de pantalla y en la documentación son **datos sintéticos 100% ficticios** generados exclusivamente para demostración técnica. **No pertenece ni expone datos de ninguna empresa o proceso real.**
+
+---
+
+## 📸 Live Application Screenshots (v4.0)
+
+### 1. Command Center — Global OPI-T (0–100), 7 Live Circuit Breakers & RAG AI Copilot
+![Command Center](./screenshots/01-command-center.png)
+
+### 2. SME Clients & Process Intelligence CRM — Multi-Tenant Accounts, PII Blocklists & NetworkX Diagnostics
+![SME Clients & Processes](./screenshots/02-sme-clients-crm.png)
+
+### 3. AI Process Studio — Left-to-Right Interactive Process Map (`🔥 TOC` Bottleneck & 6-Tier Automation Colors)
+![Left-to-Right Process Flow Map](./screenshots/03-process-flow-map-lr.png)
+
+### 4. Deterministic 17 Lean Six Sigma Methodologies, OPI-P Score & 3-Year NPV ROI Engine
+![17 Methodologies & 3Y NPV ROI](./screenshots/04-17-methodologies-roi-npv.png)
+
+### 5. Left-to-Right Architecture Dependency Map & Transitive Blast Radius Simulator
+![Architecture Map LR](./screenshots/05-architecture-map-lr.png)
+
+### 6. SOP 04 Append-Only SHA-256 Cryptographically Sealed Executive Reports & WeasyPrint PDF
+![Sealed SHA-256 Reports](./screenshots/06-sealed-sha256-reports.png)
 
 ---
 

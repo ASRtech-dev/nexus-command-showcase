@@ -124,6 +124,39 @@
       font-size: 0.82rem;
       color: #a5f3fc;
     }
+    .disclaimer {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.86rem;
+      color: #fde68a;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    figure {
+      margin: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    figcaption {
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
     footer {
       margin-top: 3rem;
       padding-top: 1.5rem;
@@ -157,6 +190,11 @@
     </header>
 
     <main>
+      <div class="disclaimer">
+        <strong>🛡️ Synthetic Demo Data Notice / Aviso de Datos Sintéticos:</strong><br>
+        All business names (<em>FerreMax Distribución PyME</em>, <em>Consultoría Vértice PyME</em>, <em>TransNorte Logística PyME</em>), contacts, tax IDs, IBANs, and workflows displayed in the screenshots below are <strong>100% synthetic demo seed data</strong>. No real company or confidential client process data is shown. / Todos los datos empresariales y procesos mostrados en las capturas son <strong>100% ficticios y sintéticos</strong> para demostración técnica.
+      </div>
+
       <div class="kpi-strip">
         <div class="kpi">
           <div class="kpi__val">17</div>
@@ -202,7 +240,35 @@
         </article>
       </div>
 
-      <h2>2. Interactive Module Breakdown</h2>
+      <h2>2. Live Platform Screenshots</h2>
+      <div class="gallery">
+        <figure>
+          <img src="./screenshots/01-command-center.png" alt="Nexus Command Center showing OPI-T score 97, 7 live circuit breakers, and RAG AI Copilot" width="1440" height="900" loading="lazy">
+          <figcaption><strong>1. Command Center:</strong> Global OPI-T health score, live 7 Circuit Breakers strip, and RAG AI Copilot.</figcaption>
+        </figure>
+        <figure>
+          <img src="./screenshots/02-sme-clients-crm.png" alt="SME Clients and Process Intelligence CRM showing synthetic demo clients and NetworkX critical path analysis" width="1440" height="900" loading="lazy">
+          <figcaption><strong>2. SME Clients &amp; Process CRM:</strong> Multi-tenant synthetic SME accounts, custom PII blocklists, and NetworkX diagnostics.</figcaption>
+        </figure>
+        <figure>
+          <img src="./screenshots/03-process-flow-map-lr.png" alt="Left-to-Right interactive Process Flow Map highlighting TOC bottleneck and 6-tier automation recommendations" width="1440" height="900" loading="lazy">
+          <figcaption><strong>3. AI Process Studio (LR Flow Map):</strong> Interactive Left-to-Right process graph with TOC bottleneck badge and 6-tier color coding.</figcaption>
+        </figure>
+        <figure>
+          <img src="./screenshots/04-17-methodologies-roi-npv.png" alt="17 Lean Six Sigma Methodologies evaluation, OPI-P 4-quadrant score, and 3-Year NPV ROI charts" width="1440" height="900" loading="lazy">
+          <figcaption><strong>4. 17 Methodologies &amp; 3-Year NPV ROI:</strong> Deterministic Lean Six Sigma KPIs, OPI-P quadrants, and step-by-step savings vs. build cost.</figcaption>
+        </figure>
+        <figure>
+          <img src="./screenshots/05-architecture-map-lr.png" alt="Left-to-Right Architecture Dependency Map with Blast Radius impact simulator" width="1440" height="900" loading="lazy">
+          <figcaption><strong>5. Architecture Map (Left-to-Right):</strong> System dependency graph with deterministic transitive Blast Radius simulation.</figcaption>
+        </figure>
+        <figure>
+          <img src="./screenshots/06-sealed-sha256-reports.png" alt="SOP 04 Append-Only SHA-256 Sealed Executive Report and WeasyPrint PDF export" width="1440" height="900" loading="lazy">
+          <figcaption><strong>6. SOP 04 Sealed Executive Reports:</strong> PostgreSQL append-only ledger with SHA-256 cryptographic verification and WeasyPrint PDF export.</figcaption>
+        </figure>
+      </div>
+
+      <h2>3. Interactive Module Breakdown</h2>
       <details>
         <summary>🎯 SME Consulting Mode (5 Guided Steps)</summary>
         <p>Streamlined consulting workflow: <strong>Command Center → 1. SME Clients &amp; Processes → 2. AI Process Studio → 3. Architecture Map (LR) → 4. Roadmaps &amp; Initiatives → 5. Sealed SHA-256 Executive Reports</strong>.</p>
