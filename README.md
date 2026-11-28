@@ -9,7 +9,7 @@
 > [!IMPORTANT]
 > **Proprietary Source Code Notice:**  
 > To protect intellectual property, the full production source code (`FastAPI` deterministic engines, 4-layer `PII Firewall`, `React 19` studio, and `PostgreSQL + pgvector` migrations) is hosted in a **private repository**.  
-> This public repository provides the **System Architecture Case Study**, **Live Platform Screenshots**, **OpenAPI 3.1 Contract** ([`samples/openapi-contract.json`](./samples/openapi-contract.json)), **CI AST Security Guard Sample** ([`samples/test_ast_pii_firewall_guard.py`](./samples/test_ast_pii_firewall_guard.py)), and an **Interactive GitHub Pages Preview** ([`index.html`](./index.html)).
+> This public repository provides the **System Architecture Case Study**, **Live Platform Screenshots**, **OpenAPI 3.1 Contract** ([`samples/openapi-contract.json`](./samples/openapi-contract.json)), **CI AST Security Guard Sample** ([`samples/test_ast_pii_firewall_guard.py`](./samples/test_ast_pii_firewall_guard.py)), and a **[🌐 Live Rendered Interactive Web Preview (Click to Open)](https://htmlpreview.github.io/?https://github.com/ASRtech-dev/nexus-command-showcase/blob/main/index.html)** *(or via [GitHub Pages](https://asrtech-dev.github.io/nexus-command-showcase/) · [HTML source](./index.html))*.
 
 > [!NOTE]
 > **🛡️ Synthetic Demo Data Disclaimer / Aviso de Datos Sintéticos:**  
