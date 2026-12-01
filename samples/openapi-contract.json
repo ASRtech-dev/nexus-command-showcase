@@ -823,6 +823,30 @@
                                                                                                                                    "format":  "uuid",
                                                                                                                                    "title":  "Process Id"
                                                                                                                                }
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "name":  "consultant_hourly_cost",
+                                                                                                                    "in":  "query",
+                                                                                                                    "required":  false,
+                                                                                                                    "schema":  {
+                                                                                                                                   "type":  "number",
+                                                                                                                                   "maximum":  500.0,
+                                                                                                                                   "minimum":  10.0,
+                                                                                                                                   "default":  65.0,
+                                                                                                                                   "title":  "Consultant Hourly Cost"
+                                                                                                                               }
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "name":  "scenario_multiplier",
+                                                                                                                    "in":  "query",
+                                                                                                                    "required":  false,
+                                                                                                                    "schema":  {
+                                                                                                                                   "type":  "number",
+                                                                                                                                   "maximum":  2.0,
+                                                                                                                                   "minimum":  0.5,
+                                                                                                                                   "default":  1.0,
+                                                                                                                                   "title":  "Scenario Multiplier"
+                                                                                                                               }
                                                                                                                 }
                                                                                                             ],
                                                                                              "responses":  {
@@ -1128,13 +1152,74 @@
                                                                                                }
                                                                              }
                                                                  },
+                  "/api/v1/processes/{process_id}/test-n8n-webhook":  {
+                                                                          "post":  {
+                                                                                       "tags":  [
+                                                                                                    "intelligence"
+                                                                                                ],
+                                                                                       "summary":  "Test Fire Compiled N8N Draft",
+                                                                                       "description":  "Send a synthetic SME test payload to the compiled n8n draft webhook \u0026 log telemetry.",
+                                                                                       "operationId":  "test_fire_compiled_n8n_draft_api_v1_processes__process_id__test_n8n_webhook_post",
+                                                                                       "security":  [
+                                                                                                        {
+                                                                                                            "HTTPBearer":  [
+
+                                                                                                                           ]
+                                                                                                        }
+                                                                                                    ],
+                                                                                       "parameters":  [
+                                                                                                          {
+                                                                                                              "name":  "process_id",
+                                                                                                              "in":  "path",
+                                                                                                              "required":  true,
+                                                                                                              "schema":  {
+                                                                                                                             "type":  "string",
+                                                                                                                             "format":  "uuid",
+                                                                                                                             "title":  "Process Id"
+                                                                                                                         }
+                                                                                                          }
+                                                                                                      ],
+                                                                                       "requestBody":  {
+                                                                                                           "required":  true,
+                                                                                                           "content":  {
+                                                                                                                           "application/json":  {
+                                                                                                                                                    "schema":  {
+                                                                                                                                                                   "$ref":  "#/components/schemas/TestN8nWebhookRequest"
+                                                                                                                                                               }
+                                                                                                                                                }
+                                                                                                                       }
+                                                                                                       },
+                                                                                       "responses":  {
+                                                                                                         "200":  {
+                                                                                                                     "description":  "Successful Response",
+                                                                                                                     "content":  {
+                                                                                                                                     "application/json":  {
+                                                                                                                                                              "schema":  {
+                                                                                                                                                                             "$ref":  "#/components/schemas/TestN8nWebhookResponse"
+                                                                                                                                                                         }
+                                                                                                                                                          }
+                                                                                                                                 }
+                                                                                                                 },
+                                                                                                         "422":  {
+                                                                                                                     "description":  "Validation Error",
+                                                                                                                     "content":  {
+                                                                                                                                     "application/json":  {
+                                                                                                                                                              "schema":  {
+                                                                                                                                                                             "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                                         }
+                                                                                                                                                          }
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                     }
+                                                                                   }
+                                                                      },
                   "/api/v1/copilot/query":  {
                                                 "post":  {
                                                              "tags":  [
                                                                           "intelligence"
                                                                       ],
                                                              "summary":  "Query Nexus Copilot",
-                                                             "description":  "Live RAG + CRM Telemetry Copilot routed through the mandatory PII Firewall.",
+                                                             "description":  "Agentic RAG + CRM Telemetry Copilot routed through mandatory PII Firewall or WF-D1.",
                                                              "operationId":  "query_nexus_copilot_api_v1_copilot_query_post",
                                                              "requestBody":  {
                                                                                  "content":  {
@@ -1177,6 +1262,55 @@
                                                                           ]
                                                          }
                                             },
+                  "/api/v1/copilot/execute-action":  {
+                                                         "post":  {
+                                                                      "tags":  [
+                                                                                   "intelligence"
+                                                                               ],
+                                                                      "summary":  "Execute Nexus Copilot Action",
+                                                                      "description":  "Execute one user-approved HITL action proposed by Nexus AI Agent with SOP 04 audit.",
+                                                                      "operationId":  "execute_nexus_copilot_action_api_v1_copilot_execute_action_post",
+                                                                      "requestBody":  {
+                                                                                          "content":  {
+                                                                                                          "application/json":  {
+                                                                                                                                   "schema":  {
+                                                                                                                                                  "$ref":  "#/components/schemas/CopilotExecuteActionRequest"
+                                                                                                                                              }
+                                                                                                                               }
+                                                                                                      },
+                                                                                          "required":  true
+                                                                                      },
+                                                                      "responses":  {
+                                                                                        "200":  {
+                                                                                                    "description":  "Successful Response",
+                                                                                                    "content":  {
+                                                                                                                    "application/json":  {
+                                                                                                                                             "schema":  {
+                                                                                                                                                            "$ref":  "#/components/schemas/CopilotExecuteActionResponse"
+                                                                                                                                                        }
+                                                                                                                                         }
+                                                                                                                }
+                                                                                                },
+                                                                                        "422":  {
+                                                                                                    "description":  "Validation Error",
+                                                                                                    "content":  {
+                                                                                                                    "application/json":  {
+                                                                                                                                             "schema":  {
+                                                                                                                                                            "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                        }
+                                                                                                                                         }
+                                                                                                                }
+                                                                                                }
+                                                                                    },
+                                                                      "security":  [
+                                                                                       {
+                                                                                           "HTTPBearer":  [
+
+                                                                                                          ]
+                                                                                       }
+                                                                                   ]
+                                                                  }
+                                                     },
                   "/api/v1/processes":  {
                                             "get":  {
                                                         "tags":  [
@@ -2042,6 +2176,104 @@
                                                                                          ]
                                                                         }
                                                            },
+                  "/api/v1/automation/factory/trigger":  {
+                                                             "post":  {
+                                                                          "tags":  [
+                                                                                       "automation"
+                                                                                   ],
+                                                                          "summary":  "Trigger Process Factory Workflow",
+                                                                          "description":  "Trigger WF-E1 Process Factory webhook in local n8n for a BusinessProcess.",
+                                                                          "operationId":  "trigger_process_factory_workflow_api_v1_automation_factory_trigger_post",
+                                                                          "requestBody":  {
+                                                                                              "content":  {
+                                                                                                              "application/json":  {
+                                                                                                                                       "schema":  {
+                                                                                                                                                      "$ref":  "#/components/schemas/FactoryTriggerRequest"
+                                                                                                                                                  }
+                                                                                                                                   }
+                                                                                                          },
+                                                                                              "required":  true
+                                                                                          },
+                                                                          "responses":  {
+                                                                                            "200":  {
+                                                                                                        "description":  "Successful Response",
+                                                                                                        "content":  {
+                                                                                                                        "application/json":  {
+                                                                                                                                                 "schema":  {
+                                                                                                                                                                "$ref":  "#/components/schemas/FactoryTriggerResponse"
+                                                                                                                                                            }
+                                                                                                                                             }
+                                                                                                                    }
+                                                                                                    },
+                                                                                            "422":  {
+                                                                                                        "description":  "Validation Error",
+                                                                                                        "content":  {
+                                                                                                                        "application/json":  {
+                                                                                                                                                 "schema":  {
+                                                                                                                                                                "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                            }
+                                                                                                                                             }
+                                                                                                                    }
+                                                                                                    }
+                                                                                        },
+                                                                          "security":  [
+                                                                                           {
+                                                                                               "HTTPBearer":  [
+
+                                                                                                              ]
+                                                                                           }
+                                                                                       ]
+                                                                      }
+                                                         },
+                  "/api/v1/automation/sow/dispatch":  {
+                                                          "post":  {
+                                                                       "tags":  [
+                                                                                    "automation"
+                                                                                ],
+                                                                       "summary":  "Dispatch Commercial Sow Proposal",
+                                                                       "description":  "Compute CFO-proof SOW proposal, optionally trigger WF-F1 in n8n, and seal SOP 04 report.",
+                                                                       "operationId":  "dispatch_commercial_sow_proposal_api_v1_automation_sow_dispatch_post",
+                                                                       "requestBody":  {
+                                                                                           "content":  {
+                                                                                                           "application/json":  {
+                                                                                                                                    "schema":  {
+                                                                                                                                                   "$ref":  "#/components/schemas/SowDispatchRequest"
+                                                                                                                                               }
+                                                                                                                                }
+                                                                                                       },
+                                                                                           "required":  true
+                                                                                       },
+                                                                       "responses":  {
+                                                                                         "200":  {
+                                                                                                     "description":  "Successful Response",
+                                                                                                     "content":  {
+                                                                                                                     "application/json":  {
+                                                                                                                                              "schema":  {
+                                                                                                                                                             "$ref":  "#/components/schemas/SowDispatchResponse"
+                                                                                                                                                         }
+                                                                                                                                          }
+                                                                                                                 }
+                                                                                                 },
+                                                                                         "422":  {
+                                                                                                     "description":  "Validation Error",
+                                                                                                     "content":  {
+                                                                                                                     "application/json":  {
+                                                                                                                                              "schema":  {
+                                                                                                                                                             "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                         }
+                                                                                                                                          }
+                                                                                                                 }
+                                                                                                 }
+                                                                                     },
+                                                                       "security":  [
+                                                                                        {
+                                                                                            "HTTPBearer":  [
+
+                                                                                                           ]
+                                                                                        }
+                                                                                    ]
+                                                                   }
+                                                      },
                   "/api/v1/reports":  {
                                           "get":  {
                                                       "tags":  [
@@ -3281,6 +3513,94 @@
                                                                             ],
                                                                "title":  "ContactResponse"
                                                            },
+                                       "CopilotActionItem":  {
+                                                                 "properties":  {
+                                                                                    "tool":  {
+                                                                                                 "type":  "string",
+                                                                                                 "enum":  [
+                                                                                                              "evaluate_process",
+                                                                                                              "optimize_process",
+                                                                                                              "deploy_n8n_draft",
+                                                                                                              "seal_roi_report",
+                                                                                                              "dispatch_war_room"
+                                                                                                          ],
+                                                                                                 "title":  "Tool"
+                                                                                             },
+                                                                                    "label":  {
+                                                                                                  "type":  "string",
+                                                                                                  "title":  "Label"
+                                                                                              },
+                                                                                    "description":  {
+                                                                                                        "type":  "string",
+                                                                                                        "title":  "Description"
+                                                                                                    },
+                                                                                    "params":  {
+                                                                                                   "additionalProperties":  true,
+                                                                                                   "type":  "object",
+                                                                                                   "title":  "Params"
+                                                                                               }
+                                                                                },
+                                                                 "type":  "object",
+                                                                 "required":  [
+                                                                                  "tool",
+                                                                                  "label",
+                                                                                  "description"
+                                                                              ],
+                                                                 "title":  "CopilotActionItem"
+                                                             },
+                                       "CopilotExecuteActionRequest":  {
+                                                                           "properties":  {
+                                                                                              "tool":  {
+                                                                                                           "type":  "string",
+                                                                                                           "enum":  [
+                                                                                                                        "evaluate_process",
+                                                                                                                        "optimize_process",
+                                                                                                                        "deploy_n8n_draft",
+                                                                                                                        "seal_roi_report",
+                                                                                                                        "dispatch_war_room"
+                                                                                                                    ],
+                                                                                                           "title":  "Tool"
+                                                                                                       },
+                                                                                              "params":  {
+                                                                                                             "additionalProperties":  true,
+                                                                                                             "type":  "object",
+                                                                                                             "title":  "Params"
+                                                                                                         }
+                                                                                          },
+                                                                           "type":  "object",
+                                                                           "required":  [
+                                                                                            "tool"
+                                                                                        ],
+                                                                           "title":  "CopilotExecuteActionRequest"
+                                                                       },
+                                       "CopilotExecuteActionResponse":  {
+                                                                            "properties":  {
+                                                                                               "tool":  {
+                                                                                                            "type":  "string",
+                                                                                                            "title":  "Tool"
+                                                                                                        },
+                                                                                               "status":  {
+                                                                                                              "type":  "string",
+                                                                                                              "title":  "Status"
+                                                                                                          },
+                                                                                               "summary":  {
+                                                                                                               "type":  "string",
+                                                                                                               "title":  "Summary"
+                                                                                                           },
+                                                                                               "result":  {
+                                                                                                              "additionalProperties":  true,
+                                                                                                              "type":  "object",
+                                                                                                              "title":  "Result"
+                                                                                                          }
+                                                                                           },
+                                                                            "type":  "object",
+                                                                            "required":  [
+                                                                                             "tool",
+                                                                                             "status",
+                                                                                             "summary"
+                                                                                         ],
+                                                                            "title":  "CopilotExecuteActionResponse"
+                                                                        },
                                        "CopilotQueryRequest":  {
                                                                    "properties":  {
                                                                                       "query":  {
@@ -3300,7 +3620,24 @@
                                                                                                                       }
                                                                                                                   ],
                                                                                                         "title":  "Client Id"
-                                                                                                    }
+                                                                                                    },
+                                                                                      "process_id":  {
+                                                                                                         "anyOf":  [
+                                                                                                                       {
+                                                                                                                           "type":  "string",
+                                                                                                                           "format":  "uuid"
+                                                                                                                       },
+                                                                                                                       {
+                                                                                                                           "type":  "null"
+                                                                                                                       }
+                                                                                                                   ],
+                                                                                                         "title":  "Process Id"
+                                                                                                     },
+                                                                                      "use_n8n_agent":  {
+                                                                                                            "type":  "boolean",
+                                                                                                            "title":  "Use N8N Agent",
+                                                                                                            "default":  false
+                                                                                                        }
                                                                                   },
                                                                    "type":  "object",
                                                                    "required":  [
@@ -3343,6 +3680,21 @@
                                                                                                                               }
                                                                                                                           ],
                                                                                                                 "title":  "Llm Audit Log Id"
+                                                                                                            },
+                                                                                       "agent_trace":  {
+                                                                                                           "items":  {
+                                                                                                                         "additionalProperties":  true,
+                                                                                                                         "type":  "object"
+                                                                                                                     },
+                                                                                                           "type":  "array",
+                                                                                                           "title":  "Agent Trace"
+                                                                                                       },
+                                                                                       "proposed_actions":  {
+                                                                                                                "items":  {
+                                                                                                                              "$ref":  "#/components/schemas/CopilotActionItem"
+                                                                                                                          },
+                                                                                                                "type":  "array",
+                                                                                                                "title":  "Proposed Actions"
                                                                                                             }
                                                                                    },
                                                                     "type":  "object",
@@ -3573,6 +3925,49 @@
                                                                                       ],
                                                                          "title":  "DiscoveryDocumentResponse"
                                                                      },
+                                       "FactoryTriggerRequest":  {
+                                                                     "properties":  {
+                                                                                        "process_id":  {
+                                                                                                           "type":  "string",
+                                                                                                           "format":  "uuid",
+                                                                                                           "title":  "Process Id"
+                                                                                                       }
+                                                                                    },
+                                                                     "type":  "object",
+                                                                     "required":  [
+                                                                                      "process_id"
+                                                                                  ],
+                                                                     "title":  "FactoryTriggerRequest"
+                                                                 },
+                                       "FactoryTriggerResponse":  {
+                                                                      "properties":  {
+                                                                                         "process_id":  {
+                                                                                                            "type":  "string",
+                                                                                                            "format":  "uuid",
+                                                                                                            "title":  "Process Id"
+                                                                                                        },
+                                                                                         "triggered":  {
+                                                                                                           "type":  "boolean",
+                                                                                                           "title":  "Triggered"
+                                                                                                       },
+                                                                                         "n8n_forwarded":  {
+                                                                                                               "type":  "boolean",
+                                                                                                               "title":  "N8N Forwarded"
+                                                                                                           },
+                                                                                         "detail":  {
+                                                                                                        "type":  "string",
+                                                                                                        "title":  "Detail"
+                                                                                                    }
+                                                                                     },
+                                                                      "type":  "object",
+                                                                      "required":  [
+                                                                                       "process_id",
+                                                                                       "triggered",
+                                                                                       "n8n_forwarded",
+                                                                                       "detail"
+                                                                                   ],
+                                                                      "title":  "FactoryTriggerResponse"
+                                                                  },
                                        "GeminiCheck":  {
                                                            "properties":  {
                                                                               "api_key_configured":  {
@@ -3688,6 +4083,18 @@
                                                                                                                 ],
                                                                                                       "title":  "Client Id"
                                                                                                   },
+                                                                                    "client_slug":  {
+                                                                                                        "anyOf":  [
+                                                                                                                      {
+                                                                                                                          "type":  "string",
+                                                                                                                          "maxLength":  120
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "type":  "null"
+                                                                                                                      }
+                                                                                                                  ],
+                                                                                                        "title":  "Client Slug"
+                                                                                                    },
                                                                                     "filename":  {
                                                                                                      "type":  "string",
                                                                                                      "maxLength":  255,
@@ -3710,7 +4117,12 @@
                                                                                                     "type":  "boolean",
                                                                                                     "title":  "Use Llm",
                                                                                                     "default":  false
-                                                                                                }
+                                                                                                },
+                                                                                    "auto_create_process":  {
+                                                                                                                "type":  "boolean",
+                                                                                                                "title":  "Auto Create Process",
+                                                                                                                "default":  false
+                                                                                                            }
                                                                                 },
                                                                  "type":  "object",
                                                                  "required":  [
@@ -5243,6 +5655,80 @@
                                                                                  ],
                                                                     "title":  "SealedReportResponse"
                                                                 },
+                                       "SowDispatchRequest":  {
+                                                                  "properties":  {
+                                                                                     "process_id":  {
+                                                                                                        "type":  "string",
+                                                                                                        "format":  "uuid",
+                                                                                                        "title":  "Process Id"
+                                                                                                    },
+                                                                                     "consultant_hourly_cost":  {
+                                                                                                                    "type":  "number",
+                                                                                                                    "maximum":  500.0,
+                                                                                                                    "minimum":  10.0,
+                                                                                                                    "title":  "Consultant Hourly Cost",
+                                                                                                                    "default":  65.0
+                                                                                                                },
+                                                                                     "scenario_multiplier":  {
+                                                                                                                 "type":  "number",
+                                                                                                                 "maximum":  2.0,
+                                                                                                                 "minimum":  0.5,
+                                                                                                                 "title":  "Scenario Multiplier",
+                                                                                                                 "default":  1.0
+                                                                                                             },
+                                                                                     "monthly_retainer_override":  {
+                                                                                                                       "anyOf":  [
+                                                                                                                                     {
+                                                                                                                                         "type":  "number",
+                                                                                                                                         "minimum":  0.0
+                                                                                                                                     },
+                                                                                                                                     {
+                                                                                                                                         "type":  "null"
+                                                                                                                                     }
+                                                                                                                                 ],
+                                                                                                                       "title":  "Monthly Retainer Override"
+                                                                                                                   },
+                                                                                     "use_n8n_workflow":  {
+                                                                                                              "type":  "boolean",
+                                                                                                              "title":  "Use N8N Workflow",
+                                                                                                              "default":  true
+                                                                                                          }
+                                                                                 },
+                                                                  "type":  "object",
+                                                                  "required":  [
+                                                                                   "process_id"
+                                                                               ],
+                                                                  "title":  "SowDispatchRequest"
+                                                              },
+                                       "SowDispatchResponse":  {
+                                                                   "properties":  {
+                                                                                      "report_id":  {
+                                                                                                        "type":  "string",
+                                                                                                        "format":  "uuid",
+                                                                                                        "title":  "Report Id"
+                                                                                                    },
+                                                                                      "snapshot_hash":  {
+                                                                                                            "type":  "string",
+                                                                                                            "title":  "Snapshot Hash"
+                                                                                                        },
+                                                                                      "n8n_forwarded":  {
+                                                                                                            "type":  "boolean",
+                                                                                                            "title":  "N8N Forwarded"
+                                                                                                        },
+                                                                                      "detail":  {
+                                                                                                     "type":  "string",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "required":  [
+                                                                                    "report_id",
+                                                                                    "snapshot_hash",
+                                                                                    "n8n_forwarded",
+                                                                                    "detail"
+                                                                                ],
+                                                                   "title":  "SowDispatchResponse"
+                                                               },
                                        "TelemetryWebhookRequest":  {
                                                                        "properties":  {
                                                                                           "client_id":  {
@@ -5458,6 +5944,72 @@
                                                                                ],
                                                                   "title":  "TestGeminiResponse"
                                                               },
+                                       "TestN8nWebhookRequest":  {
+                                                                     "properties":  {
+                                                                                        "sample_text":  {
+                                                                                                            "type":  "string",
+                                                                                                            "maxLength":  2000,
+                                                                                                            "title":  "Sample Text",
+                                                                                                            "default":  "Synthetic test order from Carlos Mendoza (carlos@demo-pyme.es, IBAN ES91 2100 0418 4502 0005 1332) for 120 units in Odoo."
+                                                                                                        },
+                                                                                        "priority":  {
+                                                                                                         "type":  "string",
+                                                                                                         "enum":  [
+                                                                                                                      "normal",
+                                                                                                                      "urgent"
+                                                                                                                  ],
+                                                                                                         "title":  "Priority",
+                                                                                                         "default":  "normal"
+                                                                                                     }
+                                                                                    },
+                                                                     "type":  "object",
+                                                                     "title":  "TestN8nWebhookRequest"
+                                                                 },
+                                       "TestN8nWebhookResponse":  {
+                                                                      "properties":  {
+                                                                                         "process_id":  {
+                                                                                                            "type":  "string",
+                                                                                                            "format":  "uuid",
+                                                                                                            "title":  "Process Id"
+                                                                                                        },
+                                                                                         "fired":  {
+                                                                                                       "type":  "boolean",
+                                                                                                       "title":  "Fired"
+                                                                                                   },
+                                                                                         "webhook_url":  {
+                                                                                                             "type":  "string",
+                                                                                                             "title":  "Webhook Url"
+                                                                                                         },
+                                                                                         "http_status":  {
+                                                                                                             "type":  "integer",
+                                                                                                             "title":  "Http Status"
+                                                                                                         },
+                                                                                         "response_excerpt":  {
+                                                                                                                  "type":  "string",
+                                                                                                                  "title":  "Response Excerpt"
+                                                                                                              },
+                                                                                         "telemetry_event_id":  {
+                                                                                                                    "type":  "string",
+                                                                                                                    "format":  "uuid",
+                                                                                                                    "title":  "Telemetry Event Id"
+                                                                                                                },
+                                                                                         "detail":  {
+                                                                                                        "type":  "string",
+                                                                                                        "title":  "Detail"
+                                                                                                    }
+                                                                                     },
+                                                                      "type":  "object",
+                                                                      "required":  [
+                                                                                       "process_id",
+                                                                                       "fired",
+                                                                                       "webhook_url",
+                                                                                       "http_status",
+                                                                                       "response_excerpt",
+                                                                                       "telemetry_event_id",
+                                                                                       "detail"
+                                                                                   ],
+                                                                      "title":  "TestN8nWebhookResponse"
+                                                                  },
                                        "TokenResponse":  {
                                                              "properties":  {
                                                                                 "access_token":  {

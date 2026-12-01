@@ -2,7 +2,7 @@
 
 > **Architecture Case Study & Portfolio Showcase**  
 > **Author:** **Alejandro Sanchez Ramirez** *(AI Agents & Automations — WBS Coding School)*  
-> **Status:** Production v4.0 · Full-Stack Neuro-Symbolic Architecture · **All Rights Reserved**
+> **Status:** Production v4.5 · Neuro-Symbolic AI Consulting OS for Automation Agencies · **All Rights Reserved**
 
 ---
 
@@ -42,10 +42,10 @@
 
 ## 🌍 1. Executive Summary (EN)
 
-**Nexus Command** is a neuro-symbolic AI consulting and process automation platform built for SMEs. It solves the three biggest failures in AI automation projects:
-1. **Automating broken processes** before measuring waste and bottlenecks.
-2. **Guessing ROI** instead of computing deterministic labor savings, COPQ, and 3-Year NPV.
-3. **Leaking sensitive client PII** (IBANs, tax IDs, emails, contracts) to cloud LLMs.
+**Nexus Command** is the **AI Consulting & Automation Operating System for Boutique Agencies and Consultants serving SMEs**. It compresses 3 weeks of unbillable discovery, Miro mapping, and fragile Excel ROI modeling into a repeatable **5-minute, GDPR-safe session** that solves the 3 biggest failures in SME automation:
+1. **The Privacy Wall (RGPD/GDPR):** SMEs refuse to paste invoices, DNI/CIF, IBANs, or client calls into ChatGPT → **Live 3-Pane 4-Layer Local PII Firewall + Fernet Vault + Zero-PII Egress Audit Ledger**.
+2. **Automating Chaos & Hallucinated ROI:** Freelancers bolt bots onto broken processes → **Deterministic Python Engine ("Lean First" 6-Tier Matrix + 17 Lean Six Sigma Methodologies + CFO Sensitivity + 3-Year NPV)**.
+3. **Ungoverned Bots & "Where is the AI Agent?":** → **Global Agentic AI Copilot** (visible tool trace + Human-in-the-Loop approval) + **6 Connected Local `n8n` Workflows (`WF-A1`..`WF-F1`)**, including **`WF-D1` (LangChain AI Agent with Memory + 3 FastAPI Tools behind the Local PII Firewall)** and **7 Live Circuit Breakers**.
 
 ### Core Architectural Principle: Neuro-Symbolic Separation
 - **Generative AI (`Gemini 2.5 Flash`)** is used *strictly* for unstructured extraction and To-Be process drafting—and **only** after passing through a **4-Layer Local PII Firewall** with reversible Fernet AES-128-CBC vaulting.
